@@ -9,7 +9,16 @@ class Transaction extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'total_price', 'status'];
+    protected $fillable = [
+        'user_id', 
+        'total_price', 
+        'status',
+        'address',
+        'phone_number',
+        'postal_code',
+        'city',
+        'province'
+    ];
 
     public function user()
     {

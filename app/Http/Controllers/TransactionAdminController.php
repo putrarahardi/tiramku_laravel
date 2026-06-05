@@ -22,7 +22,7 @@ class TransactionAdminController extends Controller
     public function update(Request $request, Transaction $transaction)
     {
         $validated = $request->validate([
-            'status' => 'required|in:pending,processing,completed,cancelled'
+            'status' => 'required|in:pending,waiting_verification,processing,completed,cancelled'
         ]);
 
         $transaction->update(['status' => $validated['status']]);

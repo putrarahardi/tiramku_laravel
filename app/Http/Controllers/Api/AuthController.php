@@ -67,6 +67,39 @@ class AuthController extends Controller
         return response()->json($request->user());
     }
 
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+        
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'phone' => 'nullable|string',
+            'address' => 'nullable|string',
+            'photo' => 'nullable|image|max:10240', // Max 10MB
+        ]);
+
+        $data = [
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'address' => $request->address,
+        ];
+
+        if ($request->hasFile('photo')) {
+            $oldPhoto = $user->getRawOriginal('photo');
+            if ($oldPhoto && !filter_var($oldPhoto, FILTER_VALIDATE_URL)) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($oldPhoto);
+            }
+            $data['photo'] = $request->file('photo')->store('users', 'public');
+        }
+
+        $user->update($data);
+
+        return response()->json([
+            'message' => 'Profil berhasil diperbarui',
+            'user' => $user->fresh()
+        ]);
+    }
+
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();

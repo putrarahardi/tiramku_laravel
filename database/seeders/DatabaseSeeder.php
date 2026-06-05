@@ -44,27 +44,38 @@ class DatabaseSeeder extends Seeder
             'description' => 'Baglog ukuran 18x35, berat 1.2kg, siap tumbuh dalam 1 minggu.',
             'price' => 2500,
             'stock' => 500,
+            'paket' => 100,
+            'image' => 'products/product_baglog.png',
         ]);
 
         // Articles
         Article::create([
             'title' => 'Panduan Pemilihan Lokasi Kumbung',
             'content' => 'Lokasi kumbung yang baik adalah yang tidak terkena sinar matahari secara langsung, memiliki sirkulasi udara yang baik, dan jauh dari sumber kontaminasi seperti tempat sampah atau kandang ternak.',
+            'image' => 'articles/article_kumbung.png',
         ]);
 
         Article::create([
             'title' => 'Teknik Penyiraman Baglog yang Benar',
             'content' => 'Gunakan nozzle yang halus agar air tidak langsung mengenai jamur muda (pinhead) yang dapat menyebabkan pembusukan. Siram secukupnya untuk menjaga kelembapan udara di sekitar baglog.',
+            'image' => 'articles/article_watering.png',
         ]);
 
         Article::create([
             'title' => 'Mengenal Hama dan Penyakit Jamur Tiram',
             'content' => 'Hama yang sering menyerang antara lain lalat, tungau, dan ulat. Penyakit yang sering muncul adalah jamur hijau (Trichoderma) yang disebabkan oleh tingkat kebersihan kumbung yang rendah.',
+            'image' => 'articles/article_pests.png',
         ]);
 
         Article::create([
             'title' => 'Cara Merawat Baglog Jamur Tiram di Rumah',
             'content' => 'Pastikan tempat penyimpanan tidak terkena sinar matahari langsung. Semprotkan air kabut 2-3 kali sehari pada permukaan baglog jika cuaca panas.',
+            'image' => 'articles/article_home_care.png',
+        ]);
+
+        // Banner Seeding
+        \App\Models\Banner::create([
+            'image' => 'banners/banner_header.png',
         ]);
 
         // Rules for Rule-Based System

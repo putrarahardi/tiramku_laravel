@@ -15,6 +15,11 @@ class PaymentController extends Controller
             'transaction_id' => 'required|exists:transactions,id',
             'payment_method' => 'required|string',
             'proof_image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'address' => 'required|string',
+            'phone_number' => 'required|string',
+            'postal_code' => 'required|string',
+            'city' => 'required|string',
+            'province' => 'required|string',
         ]);
 
         $transaction = Transaction::where('user_id', $request->user()->id)
@@ -30,7 +35,14 @@ class PaymentController extends Controller
                 'status' => 'pending',
             ]);
 
-            $transaction->update(['status' => 'waiting_verification']);
+            $transaction->update([
+                'status' => 'waiting_verification',
+                'address' => $request->address,
+                'phone_number' => $request->phone_number,
+                'postal_code' => $request->postal_code,
+                'city' => $request->city,
+                'province' => $request->province,
+            ]);
 
             return response()->json([
                 'message' => 'Bukti pembayaran berhasil diupload',

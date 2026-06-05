@@ -23,11 +23,26 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'photo',
         'password',
         'role',
         'phone',
         'address',
     ];
+
+    /**
+     * Get the absolute URL for the user's profile photo.
+     */
+    public function getPhotoAttribute($value)
+    {
+        if ($value) {
+            if (filter_var($value, FILTER_VALIDATE_URL)) {
+                return $value;
+            }
+            return asset('storage/' . $value);
+        }
+        return null;
+    }
 
     /**
      * The attributes that should be hidden for serialization.

@@ -28,7 +28,13 @@ class ProductAdminController extends Controller
             'description' => 'required|string',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
+            'paket' => 'required|integer|min:1',
+            'image' => 'nullable|image|max:10240',
         ]);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('products', 'public');
+        }
 
         Product::create($validated);
         return redirect()->route('products.index')->with('success', 'Produk berhasil ditambahkan.');
@@ -48,7 +54,19 @@ class ProductAdminController extends Controller
             'description' => 'required|string',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
+            'paket' => 'required|integer|min:1',
+            'image' => 'nullable|image|max:10240',
         ]);
+
+        if ($request->hasFile('image')) {
+            if ($product->image) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($product->image);
+            }
+            $validated['image'] = $request->file('image')->store('products', 'public');
+        } else {
+            // Prevent overwriting the existing product image with null
+            unset($validated['image']);
+        }
 
         $product->update($validated);
         return redirect()->route('products.index')->with('success', 'Produk berhasil diperbarui.');
@@ -56,6 +74,9 @@ class ProductAdminController extends Controller
 
     public function destroy(Product $product)
     {
+        if ($product->image) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($product->image);
+        }
         $product->delete();
         return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus.');
     }
